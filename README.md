@@ -1,6 +1,6 @@
-# Biblioteca JDBC — Primeros pasos con PostgreSQL y DAO
+# Biblioteca JDBC — CRUD con PostgreSQL y patrón DAO
 
-Práctica de **Acceso a Datos (2.º DAM)** centrada en la conexión de una aplicación Java con PostgreSQL mediante JDBC puro, gestión de configuración externa con `.properties` y mapeo de resultados relacionales a objetos usando el patrón **DAO**.
+Prácticas de **Acceso a Datos (2.º DAM)** centradas en la conexión de una aplicación Java con PostgreSQL mediante JDBC puro, gestión de configuración externa con `.properties` y operaciones CRUD completas usando el patrón **DAO**.
 
 ## Tecnologías utilizadas
 
@@ -14,12 +14,13 @@ Práctica de **Acceso a Datos (2.º DAM)** centrada en la conexión de una aplic
 src/main/
 ├── java/com/dam/ad/
 │   ├── app/
-│   │   └── Main.java          # Punto de entrada y salida por consola
+│   │   ├── Main.java          # Práctica 1: listado inicial con findAll()
+│   │   └── CrudDemo.java      # Práctica 2: flujo CRUD completo (insert -> findById -> update -> delete)
 │   ├── dao/
-│   │   └── LibroDao.java      # Consultas SQL y mapeo ResultSet -> Libro
+│   │   └── LibroDao.java      # Consultas parametrizadas (findAll, findById, insert, update, deleteById)
 │   ├── db/
 │   │   └── Db.java            # Carga de db.properties y obtención de Connection
 │   └── model/
-│       └── Libro.java         # Modelo de dominio
+│       └── Libro.java         # Modelo de dominio con id nullable y getters/setters
 └── resources/
     └── db.properties.example  # Plantilla de configuración de conexión
